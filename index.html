@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Convidados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">
+          <img src="J&R.png" alt="Logo VIP" />
+        </div>
+        <div>
+          <h1>Lista de Presença</h1>
+          <p>Cadastro elegante e acompanhamento privado</p>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Menu do site">
+        <button class="top-nav-link" data-target="formSection">Cadastro</button>
+        <button class="top-nav-link" data-target="adminSection">Quantidade</button>
+        <button class="top-nav-link" data-target="adminSection">Nomes</button>
+      </nav>
+    </header>
+
+    <section class="hero-card">
+      <span class="eyebrow">Convite especial</span>
+      <h2>Registre sua presença</h2>
+      <p>Preencha seu nome e telefone. Se houver familiares, informe também os nomes dos parentes no campo abaixo.</p>
+    </section>
+
+    <main class="container">
+      <section class="card form-card" id="formSection">
+        <h3>Cadastro do convidado</h3>
+        <p class="subtitle">Preencha os dados abaixo para confirmar sua presença.</p>
+
+        <form id="guestForm">
+          <label for="name">Nome</label>
+          <input id="name" name="name" type="text" required placeholder="Digite seu nome completo" />
+
+          <label for="phone">Telefone</label>
+          <input id="phone" name="phone" type="tel" required placeholder="(00) 00000-0000" />
+
+          <fieldset class="family-toggle">
+            <legend>Há mais membros da família?</legend>
+            <div class="option-grid">
+              <label class="option-card">
+                <input type="radio" name="hasFamily" value="sim" required />
+                <span>Sim</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="hasFamily" value="nao" required />
+                <span>Não</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label for="familyNames">Nomes dos parentes</label>
+          <textarea id="familyNames" name="familyNames" rows="4" placeholder="Se houver, informe os nomes dos parentes"></textarea>
+
+          <button type="submit" class="primary-button">Salvar cadastro</button>
+        </form>
+
+        <p id="message" class="message" aria-live="polite"></p>
+      </section>
+
+      <section class="card admin-section" id="adminSection">
+        <div class="admin-header">
+          <div>
+            <h3>Painel administrativo</h3>
+            <p class="subtitle">Acesso restrito apenas para você.</p>
+          </div>
+          <button id="adminButton" type="button" class="secondary-button">Abrir painel privado</button>
+        </div>
+
+        <div id="adminPanel" class="hidden">
+          <div class="stats">
+            <div class="stat-box">
+              <span>Total de pessoas registradas</span>
+              <strong id="totalPeople">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Cadastros feitos</span>
+              <strong id="totalRegistrations">0</strong>
+            </div>
+          </div>
+
+          <div class="list-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome principal</th>
+                  <th>Telefone</th>
+                  <th>Parentes</th>
+                </tr>
+              </thead>
+              <tbody id="registrationsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
